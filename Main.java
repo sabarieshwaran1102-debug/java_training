@@ -1,44 +1,21 @@
-package day13;
+package day13a;
 
-import day13a.Employee;
-import day13a.Manager;
-
-class Employee {
-    String name;
-    int employeeId;
-    int salary;
-
-    Employee(String name, int employeeId, int salary) {
-        this.name = name;
-        this.employeeId = employeeId;
-        this.salary = salary;
+abstract class vehicle{
+    void start(){
+        System.out.println("Vehicle is starting");
     }
 }
-
-class Manager extends Employee {
-    int bonus;
-
-    Manager(String name, int employeeId, int salary, int bonus) {
-        super(name, employeeId, salary);
-        this.bonus = bonus;
-    }
-
-    int calculateTotalSalary() {
-        return salary + bonus;
-    }
-
-    void display() {
-        System.out.println("Employee Name: " + name);
-        System.out.println("Employee ID: " + employeeId);
-        System.out.println("Basic Salary: " + salary);
-        System.out.println("Bonus: " + bonus);
-        System.out.println("Total Salary: " + calculateTotalSalary());
+class car  extends vehicle{
+    void drive(){
+        System.out.println("Car is moving");
     }
 }
-
 public class Main {
-    public static void main(String[] args) {
-        Manager m = new Manager("Arun", 101, 30000, 5000);
-        m.display();
+    public static void main(String[] args){
+        car c =  new car();
+ 
+        c.start();
+        c.drive();
     }
+    
 }
