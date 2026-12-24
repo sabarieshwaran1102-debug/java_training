@@ -1,21 +1,24 @@
-package day13a;
+interface GPS {
+    void navigate();
+}
 
-abstract class vehicle{
-    void start(){
-        System.out.println("Vehicle is starting");
+interface musicplayer{
+    void playmusic();
+}
+
+class Car implements GPS,musicplayer{
+    public void navigate(){
+        System.out.println("GPS Navigation started");
+    }
+    public void playmusic(){
+        System.out.println("Music is playing");
     }
 }
-class car  extends vehicle{
-    void drive(){
-        System.out.println("Car is moving");
-    }
-}
+
 public class Main {
-    public static void main(String[] args){
-        car c =  new car();
- 
-        c.start();
-        c.drive();
+    public static void main(String[] args) {
+        Car myCar = new Car();
+        myCar.navigate();
+        myCar.playmusic();
     }
-    
 }
